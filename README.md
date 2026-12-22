@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rdkmedia0/ha-voice-alarms/main/custom_components/voice_alarms/brand/icon.png" alt="Voice alarms logo: an alarm clock with a voice waveform for a face" width="128">
+</p>
+
 # Voice alarms for Home Assistant
 
 Assist has timers but no alarms. This integration adds them. You can set, cancel
@@ -131,6 +135,10 @@ python test_integration.py   # the integration's code on a stand-in Home Assista
 
 `custom_components/voice_alarms/engine` holds the parsing and alarm rules, with no
 Home Assistant imports.
+
+The logo is drawn by `python scripts/make_brand.py`, which writes the PNGs in
+`custom_components/voice_alarms/brand` (Home Assistant shows them from 2026.12)
+and `images/icon.svg`. It needs only Python.
 
 ## Licence
 
