@@ -1,0 +1,51 @@
+# Installed by the Voice alarms integration.
+# It is copied here whenever the integration starts, so changes to this copy
+# are lost. To use your own sentences instead, delete this first line: the
+# integration then leaves the file alone.
+#
+# The handler reads the whole sentence, so {voice_alarms_when} only has to
+# catch the rest of it: "7 tomorrow", "half past six on weekdays called gym".
+language: en
+intents:
+  VoiceAlarmSet:
+    data:
+      - sentences:
+          - "(set|create|add|make|schedule|start|put) [me] [an|a|my|the] [new] <alarm> [for|at|on|in] {voice_alarms_when}"
+          - "(set|create|add|make|put) [me] [an|a] {voice_alarms_when} <alarm>"
+          - "(set|create|add|make) [me] [an|a|my] [new] <alarm>"
+          - "(wake|get) me [up] {voice_alarms_when}"
+          - "I (need|want|have) to (wake|get) up {voice_alarms_when}"
+          - "<alarm> (for|at) {voice_alarms_when}"
+  VoiceAlarmCancel:
+    data:
+      - sentences:
+          - "(<cancel>) [all] [of] [my|the] [next] <alarms>"
+          - "(<cancel>) [all] [of] [my|the] [next] <alarms> [for|at|on|in] {voice_alarms_when}"
+          - "(<cancel>) [all] [of] [my|the] {voice_alarms_when} <alarms>"
+          - "(don't|dont|do not) wake me [up] {voice_alarms_when}"
+          - "(don't|dont|do not) (set|ring|sound) [my|the|an|any] <alarms> {voice_alarms_when}"
+          - "skip [my|the] [next] <alarms> [{voice_alarms_when}]"
+          - "no <alarms> {voice_alarms_when}"
+  VoiceAlarmList:
+    data:
+      - sentences:
+          - "(what|which) <alarms> (do I have|have I got|are set|are on|did I set) [{voice_alarms_when}]"
+          - "what are my <alarms> [{voice_alarms_when}]"
+          - "(list|show|tell me|read) [me] [all] [of] [my|the] <alarms> [{voice_alarms_when}]"
+          - "(what time|when) is my [next] <alarm> [set] [for] [{voice_alarms_when}]"
+          - "(what time|when) (does|will) my [next] <alarm> (go off|ring) [{voice_alarms_when}]"
+          - "(do|have) I (have|got|set) [an|any] <alarms> [set] [{voice_alarms_when}]"
+          - "is (there|my) [an] <alarm> [set] [{voice_alarms_when}]"
+          - "are there any <alarms> [set] [{voice_alarms_when}]"
+  VoiceAlarmStop:
+    data:
+      - sentences:
+          - "(stop|silence|dismiss|end) [the|my|that] <alarm>"
+          - "(stop|silence) [the|my|that] <alarm> (ringing|sound|noise)"
+lists:
+  voice_alarms_when:
+    wildcard: true
+expansion_rules:
+  alarm: "(alarm|alarm clock|wake up call|wake-up call)"
+  alarms: "(alarm[s]|alarm clock[s]|wake up call[s]|wake-up call[s])"
+  cancel: "cancel|delete|remove|clear|turn off|switch off|disable|get rid of|unset"

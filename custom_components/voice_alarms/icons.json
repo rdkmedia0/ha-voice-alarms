@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "sensor": {
+      "next_alarm": {
+        "default": "mdi:alarm"
+      }
+    }
+  },
+  "services": {
+    "stop": {
+      "service": "mdi:alarm-off"
+    }
+  }
+}

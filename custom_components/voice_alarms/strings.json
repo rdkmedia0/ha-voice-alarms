@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Voice alarms",
+        "description": "Set, cancel and list alarms by voice, with the local agent or an AI agent such as OpenAI. Alarms ring on the satellite you set them on."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Voice alarms is already set up."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_alarm": {
+        "name": "Next alarm"
+      }
+    }
+  },
+  "services": {
+    "stop": {
+      "name": "Stop alarm",
+      "description": "Stops every alarm that is ringing now. Future alarms stay set."
+    }
+  }
+}
