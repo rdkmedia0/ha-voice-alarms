@@ -2,6 +2,7 @@
   "domain": "voice_alarms",
   "name": "Voice alarms",
   "after_dependencies": ["assist_satellite", "esphome", "llm"],
+  "categories": ["ai_voice.voice_assistants", "productivity_information.calendars_todos"],
   "codeowners": ["@rdkmedia0"],
   "config_flow": true,
   "dependencies": ["conversation"],
